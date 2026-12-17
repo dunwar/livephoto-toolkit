@@ -1,0 +1,36 @@
+{
+  "author": "Jimmy",
+  "bin": {
+    "livephoto-toolkit": "bin/livephoto-toolkit.js"
+  },
+  "bugs": {
+    "url": "https://github.com/dunwar/livephoto-toolkit/issues"
+  },
+  "description": "Inspect Apple Live Photo packages (.pvt.zip/.livp), still+video pairs, and Android Motion Photos locally. Thin npm wrapper around the Python CLI; files are never uploaded.",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "homepage": "https://livephotopro.com/compatibility",
+  "keywords": [
+    "live-photo",
+    "motion-photo",
+    "livp",
+    "pvt",
+    "heic",
+    "iphone",
+    "apple",
+    "cli"
+  ],
+  "license": "MIT",
+  "name": "livephoto-toolkit",
+  "repository": {
+    "directory": "npm",
+    "type": "git",
+    "url": "git+https://github.com/dunwar/livephoto-toolkit.git"
+  },
+  "version": "0.1.0"
+}
