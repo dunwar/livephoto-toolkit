@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "livephoto-toolkit"
+version = "0.1.0"
+description = "Inspect Apple Live Photo packages (.pvt.zip/.livp), still+video pairs, and Android Motion Photos locally. Pure stdlib, no uploads."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Jimmy" },
+]
+keywords = ["live-photo", "motion-photo", "livp", "heic", "iphone", "mcp", "model-context-protocol"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2,<2"]
+
+[project.scripts]
+livephoto-toolkit = "livephoto_toolkit.cli:main"
+livephoto-toolkit-mcp = "livephoto_toolkit.mcp_server:main"
+
+[project.urls]
+Homepage = "https://livephotopro.com/compatibility"
+Repository = "https://github.com/dunwar/livephoto-toolkit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
