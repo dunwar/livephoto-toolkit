@@ -1,1 +1,33 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json","description":"Inspect Live Photo packages (.pvt.zip/.livp), still+video pairs, and Android Motion Photos locally. No uploads.","name":"io.github.dunwar/livephoto-toolkit","packages":[{"identifier":"livephoto-toolkit","packageArguments":[{"name":"--from","type":"named","value":"livephoto-toolkit[mcp]"},{"type":"positional","value":"livephoto-toolkit-mcp"}],"registryType":"pypi","runtimeHint":"uvx","transport":{"type":"stdio"},"version":"0.1.0"}],"repository":{"source":"github","url":"https://github.com/dunwar/livephoto-toolkit"},"title":"livephoto-toolkit","version":"0.1.0"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Inspect Live Photo packages, still+video pairs, and Motion Photos locally. No uploads.",
+  "name": "io.github.dunwar/livephoto-toolkit",
+  "packages": [
+    {
+      "identifier": "livephoto-toolkit",
+      "packageArguments": [
+        {
+          "name": "--from",
+          "type": "named",
+          "value": "livephoto-toolkit[mcp]"
+        },
+        {
+          "type": "positional",
+          "value": "livephoto-toolkit-mcp"
+        }
+      ],
+      "registryType": "pypi",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/dunwar/livephoto-toolkit"
+  },
+  "title": "livephoto-toolkit",
+  "version": "0.1.0"
+}
