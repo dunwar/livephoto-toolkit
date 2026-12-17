@@ -1,0 +1,92 @@
+name: Desktop release
+
+# Builds the tkinter desktop app with PyInstaller on Windows, macOS and
+# Linux runners and attaches zipped builds to the GitHub Release for the
+# pushed tag. Also runnable manually (workflow_dispatch) against an
+# existing tag to rebuild/replace the desktop assets.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach desktop builds to"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: livephoto-toolkit-desktop-windows.zip
+          - os: macos-latest
+            asset: livephoto-toolkit-desktop-macos.zip
+          - os: ubuntu-latest
+            asset: livephoto-toolkit-desktop-linux.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install . pyinstaller
+      - name: Run tests
+        shell: bash
+        run: pip install -q pytest && python -m pytest tests -q
+      - name: Build desktop app (PyInstaller)
+        shell: bash
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed \
+            --name livephoto-toolkit-desktop desktop_main.py
+          ls -la dist/
+      - name: Smoke-test the packaged binary
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            ./dist/livephoto-toolkit-desktop.exe --self-test
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            ./dist/livephoto-toolkit-desktop.app/Contents/MacOS/livephoto-toolkit-desktop --self-test
+          else
+            ./dist/livephoto-toolkit-desktop --self-test
+          fi
+      - name: Zip the build
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            powershell -Command "Compress-Archive -Path dist/livephoto-toolkit-desktop.exe -DestinationPath release-assets/${{ matrix.asset }}"
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            ditto -c -k --keepParent dist/livephoto-toolkit-desktop.app release-assets/${{ matrix.asset }}
+          else
+            (cd dist && zip ../release-assets/${{ matrix.asset }} livephoto-toolkit-desktop)
+          fi
+          ls -la release-assets/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: release-assets/${{ matrix.asset }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Attach desktop builds to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: release-assets/*.zip
+          fail_on_unmatched_files: true

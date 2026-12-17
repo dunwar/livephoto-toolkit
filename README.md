@@ -57,6 +57,45 @@ IMG_0001.pvt.zip: Live Photo package
   => OK
 ```
 
+## Desktop app (GUI)
+
+Prefer clicking to typing? Download the desktop build for your OS from
+the [latest GitHub Release](https://github.com/dunwar/livephoto-toolkit/releases/latest)
+— no Python needed:
+
+| OS | Asset | Run |
+| --- | --- | --- |
+| Windows | `livephoto-toolkit-desktop-windows.zip` | Unzip, run `livephoto-toolkit-desktop.exe` |
+| macOS | `livephoto-toolkit-desktop-macos.zip` | Unzip, open `livephoto-toolkit-desktop.app` |
+| Linux | `livephoto-toolkit-desktop-linux.zip` | Unzip, `chmod +x livephoto-toolkit-desktop`, run it |
+
+The window has an **Inspect files** tab (Live Photo packages, stills,
+videos, Motion Photos — with a JSON view) and a **Check pair** tab
+(still + video pairing by content identifier), using the exact same
+inspection logic as the CLI. Files are processed locally and never
+uploaded.
+
+The builds are unsigned, so Windows SmartScreen may warn ("More info" →
+"Run anyway") and macOS Gatekeeper may require right-click → "Open" the
+first time. Prefer to build it yourself, or run the GUI from source?
+
+```bash
+pip install .               # from a clone of this repo
+livephoto-toolkit-gui       # or: python -m livephoto_toolkit.gui
+
+pip install pyinstaller     # build the standalone app yourself
+pyinstaller --onefile --windowed --name livephoto-toolkit-desktop desktop_main.py
+```
+
+> Disclosure: this tool is made by **Jimmy**, from the same team as
+> [LivePhotoPro](https://livephotopro.com/). It only *inspects* Live
+> Photos; to *create* one from a video, the same team runs a free
+> browser converter at [livephotopro.com](https://livephotopro.com/) —
+> conversion happens locally in your browser, with no app install and
+> no upload. Device and format compatibility notes (including the
+> minimum supported iOS version, 16.4) are documented at
+> [livephotopro.com/compatibility](https://livephotopro.com/compatibility).
+
 ## GitHub Action
 
 Validate Live Photo packages in CI — for example, fail a photo-archive

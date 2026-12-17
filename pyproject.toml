@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "livephoto-toolkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Inspect Apple Live Photo packages (.pvt.zip/.livp), still+video pairs, and Android Motion Photos locally. Pure stdlib, no uploads."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,6 +26,9 @@ mcp = ["mcp>=1.2,<2"]
 [project.scripts]
 livephoto-toolkit = "livephoto_toolkit.cli:main"
 livephoto-toolkit-mcp = "livephoto_toolkit.mcp_server:main"
+
+[project.gui-scripts]
+livephoto-toolkit-gui = "livephoto_toolkit.gui:main"
 
 [project.urls]
 Homepage = "https://livephotopro.com/compatibility"
