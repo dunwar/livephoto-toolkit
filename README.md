@@ -57,6 +57,36 @@ IMG_0001.pvt.zip: Live Photo package
   => OK
 ```
 
+## GitHub Action
+
+Validate Live Photo packages in CI — for example, fail a photo-archive
+repo's workflow when a committed `.livp` is incomplete or its still and
+video no longer pair:
+
+```yaml
+steps:
+  - uses: actions/checkout@v4
+  - uses: dunwar/livephoto-toolkit@v0.1.0
+    with:
+      args: inspect photos/IMG_0001.livp photos/IMG_0002.pvt.zip
+```
+
+`args` is passed to the CLI exactly as on the command line
+(`inspect ...`, `check-pair STILL VIDEO`, `--json`, ...), and the step
+fails when the CLI reports problems. An optional `version` input pins
+the Python package version installed from PyPI (default `0.1.0`).
+
+## npm
+
+Prefer Node tooling? A thin npm wrapper forwards to the same CLI
+(requires Python 3.10+; it pip-installs the Python package on first run
+if needed):
+
+```bash
+npx livephoto-toolkit inspect IMG_0001.livp
+npx livephoto-toolkit check-pair IMG_0001.HEIC IMG_0001.MOV
+```
+
 ## MCP server
 
 ```bash

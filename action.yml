@@ -1,0 +1,45 @@
+name: "livephoto-toolkit: inspect Live Photo packages"
+description: >-
+  Inspect Apple Live Photo packages (.pvt.zip/.livp), still+video pairs, and
+  Android Motion Photos in CI. Fails the step when a package is incomplete or
+  its still and video content identifiers do not match. Runs locally on the
+  runner; files are never uploaded.
+author: Jimmy
+
+inputs:
+  args:
+    description: >-
+      Arguments passed to the livephoto-toolkit CLI, space-separated
+      (for example: "inspect photos/IMG_0001.livp --json" or
+      "check-pair IMG_0001.HEIC IMG_0001.MOV").
+    required: true
+  version:
+    description: Version of the livephoto-toolkit Python package to install from PyPI.
+    required: false
+    default: "0.1.0"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install livephoto-toolkit
+      shell: bash
+      env:
+        LIVEPHOTO_TOOLKIT_VERSION: ${{ inputs.version }}
+      run: python -m pip install "livephoto-toolkit==${LIVEPHOTO_TOOLKIT_VERSION}"
+
+    - name: Run livephoto-toolkit
+      shell: bash
+      env:
+        LIVEPHOTO_TOOLKIT_ARGS: ${{ inputs.args }}
+      # Intentional word splitting: args is a space-separated argument list.
+      # Passed via env (not interpolated into the script) to avoid injection.
+      run: livephoto-toolkit $LIVEPHOTO_TOOLKIT_ARGS
+
+branding:
+  icon: image
+  color: purple
