@@ -1,9 +1,5 @@
 name: "livephoto-toolkit: inspect Live Photo packages"
-description: >-
-  Inspect Apple Live Photo packages (.pvt.zip/.livp), still+video pairs, and
-  Android Motion Photos in CI. Fails the step when a package is incomplete or
-  its still and video content identifiers do not match. Runs locally on the
-  runner; files are never uploaded.
+description: "Inspect Apple Live Photo and Android Motion Photo packages in CI."
 author: Jimmy
 
 inputs:
